@@ -307,7 +307,87 @@
     /* motion */
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
     .reveal.visible { opacity: 1; transform: none; }
+    /* life */
+    .hero h1, .hero .hero-lead, .hero .actions, .hero .reassure, .hero .portrait {
+      opacity: 0; animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards;
+    }
+    .hero .hero-lead { animation-delay: .12s; }
+    .hero .actions { animation-delay: .22s; }
+    .hero .reassure { animation-delay: .3s; }
+    .hero .portrait { animation: settle 1.1s cubic-bezier(.2,.7,.2,1) .1s forwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    @keyframes settle { from { opacity: 0; transform: scale(.96) translateY(14px); } to { opacity: 1; transform: none; } }
+    .portrait picture { display: block; overflow: hidden; border-radius: 28px; box-shadow: 0 40px 80px -40px rgba(0,0,0,.35); }
+    .portrait picture img { box-shadow: none; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+    .portrait:hover picture img { transform: scale(1.03); }
+
+    .nav-links a:not(.nav-cta) { position: relative; }
+    .nav-links a:not(.nav-cta)::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
+      background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+    }
+    .nav-links a:not(.nav-cta):hover::after { transform: scaleX(1); }
+
+    .btn { position: relative; overflow: hidden; }
+    .btn-dark::before, .btn-light::before {
+      content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.22), transparent);
+      transform: skewX(-20deg); transition: left .7s ease;
+    }
+    .btn-light::before { background: linear-gradient(100deg, transparent, rgba(0,0,0,.08), transparent); }
+    .btn-dark:hover::before, .btn-light:hover::before { left: 130%; }
+    .btn:active { transform: translateY(0) scale(.98); }
+
+    .clients-list li { transition: color .25s; cursor: default; }
+    .clients-list li:hover { color: var(--ink); }
+
+    .offer { position: relative; overflow: hidden; }
+    .offer::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(10,88,208,.07), transparent 60%);
+    }
+    .offer-featured::after { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(124,179,255,.16), transparent 60%); }
+    .offer:hover::after { opacity: 1; }
+    .offer-link { display: inline-block; transition: transform .2s ease; }
+    .offer-link:hover { transform: translateX(4px); text-decoration: none; }
+
+    .steps li { transition: background .25s; }
+    .steps li::before { transition: color .25s; }
+    .steps li:hover::before { color: var(--accent); }
+
+    .work li a { transition: padding .25s ease, background .25s ease; border-radius: 4px; }
+    .work li a:hover { background: rgba(0,0,0,.025); }
+    .work-name { transition: color .2s; }
+    .work li a:hover .work-name { color: var(--accent); }
+
+    .roles li { transition: transform .25s ease; }
+    .roles li:hover { transform: translateX(6px); }
+
+    .process div { border-top: 0; position: relative; }
+    .process div::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--ink);
+      transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.2,.7,.2,1) .15s;
+    }
+    .process div.visible::before { transform: scaleX(1); }
+
+    .faq summary { transition: color .2s; }
+    .faq summary:hover { color: var(--accent); }
+    .faq details[open] p { animation: rise .45s ease; }
+
+    .contact-card { position: relative; overflow: hidden; isolation: isolate; }
+    .contact-card::before {
+      content: ''; position: absolute; width: 60%; aspect-ratio: 1; left: 20%; top: -30%; z-index: -1;
+      background: radial-gradient(circle, rgba(10,88,208,.35), transparent 65%);
+      filter: blur(40px); animation: drift 14s ease-in-out infinite alternate;
+    }
+    @keyframes drift { from { transform: translate(-25%, 0) scale(1); } to { transform: translate(25%, 20%) scale(1.15); } }
+    .contact img { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+    .contact-card:hover img { transform: scale(1.06) rotate(-2deg); }
+
     @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .hero h1, .hero .hero-lead, .hero .actions, .hero .reassure, .hero .portrait { opacity: 1; }
+      .process div::before { transform: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
       html { scroll-behavior: auto; }
     }
@@ -361,7 +441,7 @@
             M'écrire sur LinkedIn
           </a>
         </div>
-        <p class="reassure">Un premier échange de trente minutes, offert. Réponse sous 24&nbsp;h.</p>
+        <p class="reassure">Vous échangez directement avec moi. Réponse sous 24&nbsp;h.</p>
       </div>
       <figure class="portrait">
         <picture>
@@ -370,7 +450,7 @@
         </picture>
         <figcaption>
           <strong>Jean-François Lépine</strong>
-          CTO dans l'EdTech, auteur de PhpMetrics, d'AST-Metrics et de deux livres chez Eyrolles.
+          CTO dans l'EdTech, auteur de PhpMetrics, d'AST-Metrics et de trois livres sur la qualité logicielle.
         </figcaption>
       </figure>
     </div>
@@ -441,7 +521,7 @@
       <div class="agents-text">
         <h2 class="reveal">Un agent écrit le code. Qui vérifie qu'il est bon&nbsp;?</h2>
         <p class="reveal">Avec des agents, votre équipe produit beaucoup plus de code qu'avant. Le nombre de relecteurs, lui, n'a pas changé. Les pull requests s'allongent, on les lit en diagonale, et la complexité monte sans que personne ne la voie.</p>
-        <p class="reveal"><strong>Le problème n'est pas l'outil, c'est l'absence de mesure.</strong> J'ai passé ma carrière à mesurer des bases de code, et j'écris aujourd'hui des outils open source pour travailler avec les agents. Je vous apporte les deux.</p>
+        <p class="reveal">Dans l'équipe que je dirige, 72&nbsp;% des commits sont aujourd'hui coécrits avec des agents, contre 1&nbsp;% un an plus tôt. <strong>Un changement passe du premier commit au merge en une heure, contre six jours avant, et le nombre de bugs n'a pas bougé.</strong> C'est cette méthode que j'installe chez vous.</p>
       </div>
       <ol class="steps reveal">
         <li>
@@ -479,7 +559,7 @@
       <ul class="work reveal">
         <li><a href="https://github.com/phpmetrics/PhpMetrics" target="_blank" rel="noopener">
           <span class="work-name">PhpMetrics</span>
-          <span class="work-desc">Mesure la qualité d'un projet PHP. <strong>Plus de 15 millions de téléchargements.</strong></span>
+          <span class="work-desc">Mesure la qualité d'un projet PHP. <strong>17 millions de téléchargements.</strong></span>
           <span class="work-arrow">↗</span>
         </a></li>
         <li><a href="https://github.com/Halleck45/ast-metrics" target="_blank" rel="noopener">
@@ -516,27 +596,27 @@
       <div class="career-intro">
         <h2 class="reveal">CTO le jour, toujours dans le code.</h2>
         <p class="reveal">Je ne vends pas une méthode apprise dans un livre. Les recommandations que je vous fais, je les applique dans mes propres équipes, avec les mêmes contraintes de budget et de délais que vous.</p>
-        <a class="btn btn-line reveal" href="pdf/cv-jflepine-2025.pdf" target="_blank" rel="noopener" data-cta="cv">Télécharger le CV</a>
+        <a class="btn btn-line reveal" href="pdf/cv-jflepine-2026.pdf" target="_blank" rel="noopener" data-cta="cv">Télécharger le CV</a>
       </div>
       <ul class="roles reveal">
         <li>
           <span class="role-date">2025, aujourd'hui</span>
           <div>
             <div class="role-title">CTO <span>· GlobalExam, EdTech</span></div>
-            <p class="role-desc">Création d'une équipe de recherche en IA. Notation automatique par modèles IRT et LLM, fiable à 97&nbsp;%.</p>
+            <p class="role-desc">72&nbsp;% des commits coécrits avec des agents. Test de niveau d'accord à 97&nbsp;% avec les experts, contre 79&nbsp;%. Création d'une équipe de recherche en IA.</p>
           </div>
         </li>
         <li>
           <span class="role-date">2024, 2025</span>
           <div>
             <div class="role-title">CTO de transition <span>· Bluspark, GovTech</span></div>
-            <p class="role-desc">Reprise après le départ du CEO et du CTO. Projet critique livré à la date prévue pour la Ville de Rennes.</p>
+            <p class="role-desc">Redressement après le départ du CEO et du CTO. Projet critique livré à la date prévue pour la Ville de Rennes, lead time ramené de 30 à 7 jours.</p>
           </div>
         </li>
         <li>
           <span class="role-date">2018, 2024</span>
           <div>
-            <div class="role-title">Senior Engineer, puis CTO <span>· AlumnForce, EdTech</span></div>
+            <div class="role-title">Tech Lead, puis CTO <span>· AlumnForce, EdTech</span></div>
             <p class="role-desc">Score DORA de 30 à 87. Temps de reprise après incident ramené de trois semaines à quatre heures. Migration d'un monolithe pour 5,5 millions d'utilisateurs.</p>
           </div>
         </li>
@@ -544,7 +624,7 @@
           <span class="role-date">2012, 2018</span>
           <div>
             <div class="role-title">Architecte, puis responsable qualité <span>· Alter Way, Radio France</span></div>
-            <p class="role-desc">Plus de cent développeurs accompagnés, dans les médias et le secteur public.</p>
+            <p class="role-desc">Équipe numérique de Radio France passée de 7 à 80 personnes en trois ans. Conseil en architecture pour les ministères de la Défense et de l'Intérieur.</p>
           </div>
         </li>
       </ul>
@@ -629,7 +709,7 @@
             <li><a href="https://www.malt.fr/profile/jeanfrancoislepine" target="_blank" rel="noopener" data-cta="footer-malt">Malt</a></li>
             <li><a href="https://www.linkedin.com/in/jean-fran%C3%A7ois-l%C3%A9pine-6a122726/" target="_blank" rel="noopener" data-cta="footer-linkedin">LinkedIn</a></li>
             <li><a href="prestations.html">Prestations et tarifs</a></li>
-            <li><a href="pdf/cv-jflepine-2025.pdf" target="_blank" rel="noopener">CV</a></li>
+            <li><a href="pdf/cv-jflepine-2026.pdf" target="_blank" rel="noopener" data-cta="footer-cv">CV</a></li>
           </ul>
         </div>
         <div>
@@ -668,6 +748,14 @@
         });
       }, { threshold: 0.1 });
       document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+
+      document.querySelectorAll('.offer').forEach(function (card) {
+        card.addEventListener('pointermove', function (ev) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+        });
+      });
 
       document.querySelectorAll('[data-cta]').forEach(function (el) {
         el.addEventListener('click', function () {
