@@ -46,7 +46,9 @@ module.exports = {
   },
   plugins: [
     new HtmlWebpackPlugin({
-      template: 'index.html'
+      template: 'index.html',
+      // the homepage is self-contained: no legacy bundle (tailwind + book-site styles)
+      inject: false
     }),
     new HtmlWebpackPlugin({
       template: 'prestations.html',
